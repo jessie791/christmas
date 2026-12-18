@@ -3,65 +3,103 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>聖誕交換禮物</title>
-<meta name="claude:search" content="A shared page for a 14-person Christmas gift exchange in three steps. Each person describes their gift with a theme and three adjectives under a secret Christmas code word, then everyone anonymously ranks the gifts they want most, and the page matches gifts to wishes so nobody gets their own and reveals the results one by one. Like a Secret Santa or wish-list draw, in pine green, red and gold.">
+<title>聖誕交換禮物 Secret Santa · COZU 客主創意</title>
+<meta name="claude:search" content="A shared page for a 14-person Christmas gift exchange in three steps. Each person describes their gift with a theme and three adjectives under a Christmas nickname, everyone anonymously ranks the gifts they want, and the page matches gifts so nobody gets their own and reveals them one by one. Flat geometric Christmas icons in red, pink, green, navy and gold on a plain off-white page.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Crect x=%2722%27 y=%2742%27 width=%2756%27 height=%2744%27 fill=%27%23f4a7c5%27/%3E%3Crect x=%2746%27 y=%2742%27 width=%278%27 height=%2744%27 fill=%27%23e0402f%27/%3E%3Cpath d=%27M50 42L32 28V48ZM50 42L68 28V48Z%27 fill=%27%23e0402f%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@900&family=Fredoka:wght@500;600&family=Gaegu:wght@700&family=Huninn&display=swap">
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0b1a14);--card:light-dark(#ffffff,#132a20);--ink:light-dark(#17261f,#eef3ef);--mute:light-dark(#5d6b63,#a6b5ac);--line:light-dark(#e4ddcf,#24402f);--soft:light-dark(#f1ece2,#1c3a2c);--pine:#12452f;--pine2:#0d3524;--red:#c8302b;--gold:#e9b949;--a:#c8302b;--b:#b46f12;--c:#1d7a5a;--atint:light-dark(#fbe7e5,#3a1a18);--btint:light-dark(#fbefd9,#3a2a12);--ctint:light-dark(#dff1e8,#123a2a)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:#fbf6ea;--card:#fffdf7;--ink:#3b3431;--mute:#7a6f68;--line:#eadfca;--soft:#f3ead8;--red:#c8432f;--green:#4f7a45;--deep:#3e6638;--navy:#3b3431;--pink:#f7b3c2;--gold:#e9b452;--a:#c8432f;--b:#a8761d;--c:#3e6638;--atint:#fde3dd;--btint:#fcefc9;--ctint:#e3f0d6}
+.green{background:#a3b8a7;color:#26382c}
+.green .head h2,.green h1{color:#fff}.green .head p,.green .note{color:#2c4233}.green .head .step{color:#9c4a1e}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Huninn,"Zen Maru Gothic","PingFang TC",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{margin:0;line-height:1.1}
+h1,h2{font-weight:400;letter-spacing:.04em}
+b,strong{font-weight:400;color:var(--red)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-button,select{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:99px;min-height:44px;padding:0 20px}
 button:disabled{opacity:.5;cursor:default}
 button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
-input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:#fff;color:var(--ink)}
 .num{font-family:Fredoka,sans-serif}
-.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.ico{display:block;flex:none}
+.tag{display:inline-flex;align-items:center;gap:4px;font-size:14px;padding:2px 10px 2px 4px;border-radius:99px;white-space:nowrap}.tag .ico{width:24px;height:24px}
 .tag.A{background:var(--atint);color:var(--a)}.tag.B{background:var(--btint);color:var(--b)}.tag.C{background:var(--ctint);color:var(--c)}
-.adj{display:flex;gap:6px;flex-wrap:wrap}.adj span{background:var(--soft);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:500}
+.adj{display:flex;gap:6px;flex-wrap:wrap}.adj span{background:var(--soft);border-radius:99px;padding:2px 12px;font-size:15px}
 .note{font-size:14px;color:var(--mute);margin:0}.note.warn{color:var(--red);font-weight:700}
-section{padding:clamp(32px,5vw,56px) 0}
+section{padding:clamp(36px,6vw,64px) 0}
 .head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
-.head h2{font-size:clamp(26px,4vw,36px);font-weight:900}
-.head .step{font-family:Fredoka,sans-serif;color:var(--red);font-size:18px;display:block;margin-bottom:4px}
-.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+.head h2{font-size:clamp(30px,4.5vw,42px);color:var(--deep)}
+.head .step{font-family:Gaegu,"Chalkboard SE","Comic Sans MS",cursive;font-size:22px!important;color:var(--red);font-size:18px;display:block;margin-bottom:6px;letter-spacing:.08em}
+.head p{margin:8px 0 0;color:var(--mute);max-width:60ch}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="hand" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="7" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="w"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" result="g"/>
+    <feColorMatrix in="g" type="matrix" values="0 0 0 0 1  0 0 0 0 0.97  0 0 0 0 0.9  0.9 0 0 0 -0.52" result="gm"/>
+    <feComposite in="gm" in2="w" operator="in" result="gi"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="9" result="d"/>
+    <feColorMatrix in="d" type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.15  0 0 0 0 0.1  0.7 0 0 0 -0.5" result="dm"/>
+    <feComposite in="dm" in2="w" operator="in" result="di"/>
+    <feMerge><feMergeNode in="w"/><feMergeNode in="gi"/><feMergeNode in="di"/></feMerge>
+  </filter>
+</defs></svg>
 
 <style>
-header{background:var(--pine);color:#f4efe2;padding:clamp(28px,5vw,48px) 0 clamp(24px,4vw,40px);position:relative;overflow:hidden}
-header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 10%,rgba(233,185,73,.28) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 30% 60%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px) 0 0/34px 34px;pointer-events:none}
-header .wrap{position:relative;z-index:1}
-.kick{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
-header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
-.lede{margin:12px 0 0;max-width:62ch;color:#d9e3dc}.lede b{color:var(--gold)}
-.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
-.theme{background:var(--pine2);border-radius:16px;padding:16px 18px;border-top:4px solid var(--k)}
-.theme .l{font-family:Fredoka,sans-serif;font-size:30px;color:var(--k);line-height:1}
-.theme h3{font-size:19px;margin:6px 0 4px;color:#fff}
-.theme p{margin:0;font-size:14px;color:#c9d6ce}
-.theme.A{--k:#f06b5f}.theme.B{--k:var(--gold)}.theme.C{--k:#58c79a}
-.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
-.steps a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#f4efe2;border:1.5px solid rgba(244,239,226,.3);border-radius:14px;padding:10px 14px;min-height:56px}
-.steps a b{font-family:Fredoka,sans-serif;font-size:26px;color:var(--gold);flex:none}
-.steps a span{font-size:15px;line-height:1.3}
-.steps a small{display:block;color:#b9c9bf;font-size:13px}
+header{padding:clamp(40px,7vw,72px) 0 clamp(32px,5vw,52px)}
+.kick{color:#9c4a1e;font-size:17px;margin-bottom:10px;letter-spacing:.12em}
+.hand{font-family:Gaegu,"Chalkboard SE","Comic Sans MS",cursive;font-weight:700;letter-spacing:0}
+header h1 .hand{display:block;color:#9c4a1e;font-family:Gaegu,"Chalkboard SE","Comic Sans MS",cursive;font-weight:700;text-shadow:none;font-size:.82em;margin-top:6px;transform:rotate(-3deg);transform-origin:left;line-height:1}
+.hero{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero svg{width:100%;max-width:300px;height:auto;justify-self:center;display:block}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:220px}}
+.sub{display:block;font-family:Gaegu,"Chalkboard SE","Comic Sans MS",cursive;font-weight:700;font-size:26px;color:var(--red);transform:rotate(-2deg);transform-origin:left;margin:2px 0 4px}
+.green .sub{color:#fff}
+header h1{font-family:'Chiron GoRound TC',Huninn,sans-serif;font-weight:900;font-size:clamp(34px,13.5vw,84px);white-space:nowrap;letter-spacing:.04em;line-height:1.1;text-shadow:0 5px 0 #c97b4b,0 9px 14px rgba(60,40,30,.18)}
+header h1 .t{display:block;white-space:nowrap}
+.lede{margin:14px 0 0;max-width:62ch;color:#26382c}.lede b{color:#9c4a1e}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:26px}
+.theme{background:var(--card);color:var(--ink);border-radius:22px;padding:16px 18px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 14px;align-items:center}.theme .ti{grid-row:span 2}.theme .ti .ico{width:76px;height:76px}
+.theme .l{display:none}
+.theme h3{font-size:21px;font-weight:400;color:var(--k);align-self:end}
+.theme p{margin:0;font-size:14px;color:var(--mute);align-self:start}
+.theme.A{--k:var(--a)}.theme.B{--k:var(--b)}.theme.C{--k:var(--c)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:18px}
+.steps a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#26382c;border:2px dashed rgba(255,255,255,.8);border-radius:99px;padding:8px 18px;min-height:56px}
+.steps a:hover{border-color:#fff;background:rgba(255,255,255,.18)}
+.steps a b{font-family:Gaegu,"Chalkboard SE","Comic Sans MS",cursive;font-size:26px;color:#9c4a1e;background:#fff;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;flex:none}
+.steps a span{font-size:16px;line-height:1.3}
+.steps a small{display:block;color:#3d5545;font-size:13px}
 @media(max-width:760px){.themes,.steps{grid-template-columns:minmax(0,1fr)}}
 </style>
-<header>
+<header class="green">
   <div class="wrap">
-    <div class="kick">客主團隊 Christmas 交換禮物 · 14 人</div>
-    <h1>聖誕交換禮物</h1>
-    <p class="lede">每人準備一份 <b>NT$300 以上</b> 的禮物，三種主題選一種。用三個形容詞介紹你的禮物，大家看形容詞匿名許願，最後依照願望配對，保證不會拿到自己的。</p>
+    <div class="hero"><div><div class="kick">COZU 客主創意</div>
+    <h1><span class="t">聖誕交換禮物</span><span class="hand">Secret Santa</span></h1>
+    <p class="lede">每人準備一份 <b>NT$300 以上</b> 的禮物，三種主題選一種。用三個形容詞介紹你的禮物，大家看形容詞匿名許願，最後依照願望配對，保證不會拿到自己的。</p></div>
+    <svg viewBox="0 0 300 392" aria-hidden="true"><g filter="url(#hand)">
+      <g fill="#fff"><circle cx="34" cy="70" r="5"/><circle cx="270" cy="50" r="4"/><circle cx="278" cy="190" r="5"/><circle cx="22" cy="220" r="4"/><circle cx="262" cy="290" r="4"/><circle cx="40" cy="300" r="3.5"/><circle cx="236" cy="120" r="3"/></g>
+      <rect x="138" y="200" width="24" height="28" fill="#8a5a3a" stroke="#2b2c3a" stroke-width="3"/>
+      <path d="M110 236H190L186 330H156L150 266L144 330H114Z" fill="#d23b2f" stroke="#2b2c3a" stroke-width="3.5" stroke-linejoin="round"/>
+      <path d="M150 246V266" stroke="#2b2c3a" stroke-width="2.5"/>
+      <rect x="108" y="226" width="84" height="15" rx="3" fill="#2b2c3a"/>
+      <rect x="141" y="224" width="18" height="19" rx="2" fill="none" stroke="#e9b452" stroke-width="4"/>
+      <path d="M112 328h34v18h-46q-6-14 12-18z" fill="#2b2c3a"/><path d="M154 328h34q18 4 12 18h-46z" fill="#2b2c3a"/>
+      <path d="M150 118Q111.6 183.8 54 212q13.7 12 27.4 0q13.7 12 27.4 0q13.7 12 27.4 0q13.7 12 27.4 0q13.7 12 27.4 0q13.7 12 27.4 0q13.7 12 27.4 0Q188.4 183.8 150 118Z" fill="#4e8a3e" stroke="#2b2c3a" stroke-width="3.5" stroke-linejoin="round"/><path d="M150 82Q120.4 143.6 76 170q12.3 12 24.7 0q12.3 12 24.7 0q12.3 12 24.7 0q12.3 12 24.7 0q12.3 12 24.7 0q12.3 12 24.7 0Q179.6 143.6 150 82Z" fill="#4e8a3e" stroke="#2b2c3a" stroke-width="3.5" stroke-linejoin="round"/><path d="M150 50Q130.0 103.2 100 126q12.5 12 25.0 0q12.5 12 25.0 0q12.5 12 25.0 0q12.5 12 25.0 0Q170.0 103.2 150 50Z" fill="#4e8a3e" stroke="#2b2c3a" stroke-width="3.5" stroke-linejoin="round"/>
+      <ellipse cx="140" cy="96" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(20 140 96)"/><ellipse cx="162" cy="108" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(-15 162 108)"/><ellipse cx="126" cy="132" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(10 126 132)"/><ellipse cx="150" cy="140" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(25 150 140)"/><ellipse cx="176" cy="128" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(-20 176 128)"/><ellipse cx="112" cy="168" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(15 112 168)"/><ellipse cx="138" cy="176" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(-10 138 176)"/><ellipse cx="164" cy="170" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(20 164 170)"/><ellipse cx="188" cy="160" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(-25 188 160)"/><ellipse cx="100" cy="196" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(0 100 196)"/><ellipse cx="130" cy="204" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(15 130 204)"/><ellipse cx="172" cy="200" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(-15 172 200)"/><ellipse cx="198" cy="192" rx="2.6" ry="3.6" fill="#f2c94c" transform="rotate(10 198 192)"/>
+      <path d="M150.0 20.0L155.9 35.9L172.8 36.6L159.5 47.1L164.1 63.4L150.0 54.0L135.9 63.4L140.5 47.1L127.2 36.6L144.1 35.9Z" fill="#f2c94c" stroke="#2b2c3a" stroke-width="3.5" stroke-linejoin="round"/>
+      <text x="150" y="386" text-anchor="middle" font-family="Gaegu,'Chalkboard SE','Comic Sans MS',cursive" font-weight="700" font-size="40" fill="#2b2c3a">Ho, Ho, Ho</text>
+    </g></svg></div>
     <div class="themes">
-      <div class="theme A"><div class="l">A</div><h3>設計小廢物</h3><p>憑美感挑、自己也會喜歡的設計小物，擺著或拿出來玩都療癒</p></div>
-      <div class="theme B"><div class="l">B</div><h3>午茶小夥伴</h3><p>喝咖啡、配點心時用得上的小物</p></div>
-      <div class="theme C"><div class="l">C</div><h3>桌面小幫手</h3><p>能讓辦公桌更整齊、提升效率的物件</p></div>
+      <div class="theme A"><div class="ti" data-theme-icon="A"></div><h3>設計小廢物</h3><p>憑美感挑、自己也會喜歡的設計小物，擺著或拿出來玩都療癒</p></div>
+      <div class="theme B"><div class="ti" data-theme-icon="B"></div><h3>午茶小夥伴</h3><p>喝咖啡、配點心時用得上的小物</p></div>
+      <div class="theme C"><div class="ti" data-theme-icon="C"></div><h3>桌面小幫手</h3><p>能讓辦公桌更整齊、提升效率的物件</p></div>
     </div>
     <nav class="steps">
       <a href="#gift"><b>1</b><span>介紹禮物<small>選類型、寫三個形容詞</small></span></a>
@@ -73,33 +111,31 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
 
 <style>
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
-.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:12px 14px}
 .stat .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .stat .v{font-family:Fredoka,sans-serif;font-size:30px;line-height:1}
-.stat .lab{font-size:14px;font-weight:700}
-.bar{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.stat .lab{font-size:15px}
+.bar{height:8px;border-radius:99px;background:var(--soft);margin-top:10px;overflow:hidden}
 .bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
-.card.done{border-color:transparent;box-shadow:0 0 0 2px var(--pine) inset}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.done{border-color:var(--green)}
 .card .top{display:flex;align-items:center;gap:12px}
-.card .num{font-size:30px;color:var(--pine);background:light-dark(#eaf2ec,#1c3a2c);width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none}
-:root[data-theme=dark] .card .num{color:#9fe0bf}
-.card .nm{font-size:20px;font-weight:700;overflow-wrap:anywhere}
-.card .st{font-size:14px;color:var(--mute)}.card .st.ok{color:var(--c);font-weight:700}
+.card .ava{width:56px;height:56px}
+.card .nm{font-size:22px;overflow-wrap:anywhere}
+.card .st{font-size:14px;color:var(--mute)}.card .st.ok{color:var(--green)}
 .card .edit{background:var(--soft);color:var(--ink);margin-top:auto}
-.card label{font-size:14px;font-weight:700;display:grid;gap:6px}
+.card label{font-size:15px;display:grid;gap:6px}
 .code{background:var(--btint);border-radius:12px;padding:10px 12px;font-size:14px}
-.code b{font-size:22px;color:var(--b);display:block}
 .pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
-.pick button{padding:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-size:14px;line-height:1.25}
-.pick button[aria-pressed=true].A{background:var(--a);border-color:var(--a);color:#fff}
-.pick button[aria-pressed=true].B{background:var(--b);border-color:var(--b);color:#fff}
-.pick button[aria-pressed=true].C{background:var(--c);border-color:var(--c);color:#fff}
+.pick button{padding:6px 4px;border-radius:16px;background:#fff;color:var(--ink);border:2px solid var(--line);font-size:14px;line-height:1.25;display:grid;justify-items:center;gap:2px}.pick .ico{width:40px;height:40px}
+.pick button[aria-pressed=true].A{background:var(--atint);border-color:var(--a)}
+.pick button[aria-pressed=true].B{background:var(--btint);border-color:var(--b)}
+.pick button[aria-pressed=true].C{background:var(--ctint);border-color:var(--c)}
 .three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
 .three input{padding:8px;text-align:center}
 .acts{display:flex;gap:8px}
-.acts .save{background:var(--pine);color:#fff;flex:1}
+.acts .save{background:var(--green);color:#fff;flex:1}
 .acts .cancel{background:transparent;color:var(--mute);border:1.5px solid var(--line)}
 .err{color:var(--red);font-size:13px;margin:0;min-height:1em}
 @media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
@@ -107,7 +143,7 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
 <section id="gift">
   <div class="wrap">
     <div class="head">
-      <div><span class="step">STEP 1</span><h2>介紹你的禮物</h2><p>點自己的名字，選禮物類型，再用三個形容詞描述它。第一次填寫時請設定一組 <b>4 位數 PIN</b>，之後修改和許願都要用到，別人就看不到你寫了什麼。</p></div>
+      <div><span class="step">STEP 1</span><h2>介紹你的禮物</h2><span class="sub">Tell us about your gift ~</span><p>點自己的名字，選禮物類型，再用三個形容詞描述它。第一次填寫時請設定一組 <b>4 位數 PIN</b>，之後修改和許願都要用到，別人就看不到你寫了什麼。</p></div>
       <p class="note" id="sync">連線中…</p>
     </div>
     <div class="stats" id="stats"></div>
@@ -116,28 +152,33 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
 </section>
 
 <style>
-#wish{background:var(--soft)}
 .me{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
-.me label{font-weight:700}
-.me select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-width:200px}
-.tray{position:sticky;top:0;z-index:5;background:var(--soft);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
-.slot{flex:1 1 150px;display:flex;gap:8px;align-items:center;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;min-height:48px;font-weight:700}
+.me label{font-size:18px;color:#26382c}
+.me select{background:#fff;color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-width:200px}
+.tray{position:sticky;top:0;z-index:5;background:#a3b8a7;padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.slot{flex:1 1 150px;display:flex;gap:8px;align-items:center;background:var(--card);color:var(--ink);border:2px dashed var(--line);border-radius:99px;padding:4px 16px;min-height:52px}
 .slot.on{border-style:solid;border-color:var(--red)}
 .slot i{font-style:normal;font-family:Fredoka,sans-serif;color:var(--red);font-size:20px}
-.tray .save{background:var(--red);color:#fff}
+.slot .ico{width:36px;height:36px}.slot .note{color:var(--mute)}
+.tray .save{background:#9c4a1e;color:#fff}
 .gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
-.gc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;font-weight:400;position:relative;min-height:140px}
-.gc .cw{font-size:24px;font-weight:900}
-.gc[aria-pressed=true]{border-color:var(--red);box-shadow:0 6px 18px rgba(200,48,43,.18)}
+.gc{background:var(--card);border:3px solid transparent;border-radius:24px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;font-weight:400;position:relative;min-height:140px}
+.gc .hd{display:flex;align-items:center;gap:10px}
+.gc .hd .ico{width:64px;height:64px}
+.gc .cw{font-size:26px;color:var(--deep)}
+.gc[aria-pressed=true]{border-color:#9c4a1e;box-shadow:0 8px 20px rgba(0,0,0,.18)}
 .gc .rk{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:18px}
 .who-done{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
-.who-done span{font-size:14px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
-.who-done span.y{background:var(--pine);color:#fff;border-color:var(--pine)}
+.who-done span{font-size:14px;padding:3px 10px 3px 4px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute);display:inline-flex;align-items:center;gap:4px}
+.who-done span .ico{width:24px;height:24px}.who-done span{background:var(--card)}
+.who-done span.y{background:#9c4a1e;color:#fff;border-color:#9c4a1e}
+
+.who-done .lbl{border:0;background:none;padding-left:0;color:#26382c}
 </style>
-<section id="wish">
+<section id="wish" class="green">
   <div class="wrap">
     <div class="head">
-      <div><span class="step">STEP 2</span><h2>匿名許願</h2><p>選你的名字並輸入 PIN，再從大家的禮物裡依序點三份最想要的（第 1 志願最想要）。每份禮物只顯示聖誕暱稱，看不到是誰送的，你的願望也不會公開。</p></div>
+      <div><span class="step">STEP 2</span><h2>匿名許願</h2><span class="sub">Make a wish!</span><p>選你的名字並輸入 PIN，再從大家的禮物裡依序點三份最想要的（第 1 志願最想要）。每份禮物只顯示聖誕暱稱，看不到是誰送的，你的願望也不會公開。</p></div>
     </div>
     <div class="me"><label for="me">我是</label><select id="me"></select><span class="note" id="wish-msg"></span></div>
     <div id="wish-body"></div>
@@ -146,33 +187,36 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
 </section>
 
 <style>
-#draw{background:var(--pine);color:#f4efe2}
-#draw .head p{color:#c9d6ce}#draw .head .step{color:var(--gold)}
-.stage{background:#f7f2e6;color:#17261f;border-radius:24px;padding:clamp(20px,4vw,40px);text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 0 0 6px rgba(233,185,73,.35)}
-.stage .who{font-size:15px;color:#5d6b63;font-weight:700}
-.stage .big{font-size:clamp(28px,6vw,44px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
-.ball{font-size:clamp(34px,8vw,60px);font-weight:900;line-height:1;color:#fff;background:var(--red);min-width:clamp(170px,36vw,260px);padding:0 24px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15),0 10px 30px rgba(200,48,43,.35)}
+.stage{background:var(--card);border:3px dashed var(--line);border-radius:32px;padding:clamp(20px,4vw,40px);text-align:center;min-height:360px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px}
+.stage .who{font-size:17px;color:var(--mute);display:flex;align-items:center;gap:8px;justify-content:center}
+.stage .who .ico{width:32px;height:32px}
+.stage .big{font-size:clamp(28px,6vw,44px);line-height:1.2;overflow-wrap:anywhere;color:var(--deep);display:flex;align-items:center;gap:12px;justify-content:center;flex-wrap:wrap}
+.stage .big .ico{width:clamp(48px,9vw,64px);height:clamp(48px,9vw,64px)}
+.ball{width:clamp(160px,32vw,230px);aspect-ratio:1;display:grid;place-items:center;color:var(--red);font-family:Fredoka,sans-serif;font-size:clamp(80px,16vw,130px);line-height:1}
+.ball svg{width:100%;height:100%;display:block}
 .ball.roll{animation:wob .12s infinite alternate}
 @keyframes wob{from{transform:rotate(-6deg) scale(.98)}to{transform:rotate(6deg) scale(1.02)}}
-.stage .adj span{background:#fff;color:#17261f;font-size:17px;border:1px solid #e4ddcf}
-.rank{font-weight:900;color:var(--red);font-size:18px}
+.cname{font-size:clamp(30px,6vw,44px);line-height:1.1;color:var(--deep)}
+.stage .adj span{background:#fff;border:1px solid var(--line);font-size:17px}
 .stage .go{background:var(--red);color:#fff;font-size:18px;padding:0 28px;min-height:52px}
-.stage .go.alt{background:var(--pine)}
-.giver{font-size:22px;font-weight:700}.giver b{color:var(--red)}
+.stage .go.alt{background:var(--green)}
+.stage .tag{font-size:15px}.stage .tag .ico{width:30px;height:30px}
+.giver{font-size:24px;display:flex;align-items:center;gap:8px;justify-content:center}
+.giver b{color:var(--red)}.giver .ico{width:40px;height:40px}
 .prog{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
-.prog .pb{flex:1 1 200px;height:10px;background:var(--pine2);border-radius:99px;overflow:hidden}
-.prog .pb i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.prog .pb{flex:1 1 200px;height:10px;background:var(--soft);border-radius:99px;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--red);transition:width .4s}
 .log{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
-.log li{background:var(--pine2);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:15px;flex-wrap:wrap}
-.log .k{color:var(--gold);font-weight:700;margin-left:auto}
+.log li{background:var(--card);border:2px solid var(--line);border-radius:99px;padding:8px 12px;display:flex;gap:10px;align-items:center;font-size:15px}
+.log .ico{width:36px;height:36px}
 .reset{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;align-items:center}
-.reset button{background:transparent;color:#c9d6ce;border:1.5px solid rgba(244,239,226,.35);font-weight:500}
+.reset button{background:transparent;color:var(--mute);border:1.5px solid var(--line);font-weight:500}
 .reset button.danger{background:var(--red);color:#fff;border-color:var(--red)}
 </style>
 <section id="draw">
   <div class="wrap">
     <div class="head">
-      <div><span class="step">STEP 3</span><h2>配對揭曉</h2><p>系統會盡量讓每個人拿到前幾志願，而且不會拿到自己的禮物。當天投影出來一個一個揭曉，揭曉送禮人後，就由送禮人把禮物交給對方。</p></div>
+      <div><span class="step">STEP 3</span><h2>配對揭曉</h2><span class="sub">Ho ho ho, the big reveal</span><p>系統會盡量讓每個人拿到想要的禮物，而且不會拿到自己的。當天投影出來一個一個揭曉，揭曉送禮人後，就由送禮人把禮物交給對方。</p></div>
     </div>
     <div class="stage" id="stage"></div>
     <div class="prog" id="prog"></div>
@@ -184,7 +228,7 @@ header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
 <script>
 {
 const NAMES = ['Gochi', 'Summer', 'Jessie', 'Rui', 'Kaka', 'Nina', 'Bruce', 'June', 'Daniel', 'Peggy', '品涵', '冠心', '小妃', '逸婷'];
-const CODES = ['麋鹿', '熱可可', '雪橇', '薑餅', '槲寄生', '鈴鐺', '雪花', '拐杖糖', '松果', '星星', '花圈', '襪子', '蠟燭', '雪人'];
+const CODES = ['圍巾', '熱可可', '雪橇', '薑餅', '槲寄生', '溜冰鞋', '雪花', '拐杖糖', '松果', '拉炮糖', '花圈', '襪子', '蠟燭', '聖誕卡'];
 const N = NAMES.length;
 const T = { A: '設計小廢物', B: '午茶小夥伴', C: '桌面小幫手' };
 const pid = n => 'n' + String(n).padStart(2, '0');
@@ -195,12 +239,68 @@ const nm = n => NAMES[n - 1] || '#' + n;
 const codeOf = n => CODES[n - 1];
 const byCode = c => CODES.indexOf(c) + 1;
 
+/* ---------- flat Christmas icons ---------- */
+const P = { R: '#c8432f', P: '#eab3a6', G: '#5e7a3a', N: '#9bb29a', Y: '#e3a53b', C: '#fbf3e6', E: '#d8c4a6', K: '#2b2c3a', S: '#f3d6c3', B: '#8a6240', T: '#c4a184', O: '#e07b3c' };
+const blush = (x1, x2, y, r = 4.5) => `<ellipse cx="${x1}" cy="${y}" rx="${r}" ry="${r * .65}" fill="#f59aa8" stroke="none" class="nb"/><ellipse cx="${x2}" cy="${y}" rx="${r}" ry="${r * .65}" fill="#f59aa8" stroke="none" class="nb"/>`;
+const semi = (cx, cy, r, f) => `<path d="M${cx - r} ${cy}A${r} ${r} 0 0 0 ${cx + r} ${cy}Z" fill="${f}"/>`;
+const ring = (n, r, fn) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return fn((50 + r * Math.cos(a)).toFixed(1), (50 + r * Math.sin(a)).toFixed(1), i); }).join('');
+const star = (cx, cy, R, r, n = 5) => 'M' + Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, d = i % 2 ? r : R; return (cx + d * Math.cos(a)).toFixed(1) + ' ' + (cy + d * Math.sin(a)).toFixed(1); }).join('L') + 'Z';
+const spark = (cx, cy, s) => `M${cx} ${cy - s}Q${cx + s * .12} ${cy - s * .12} ${cx + s} ${cy}Q${cx + s * .12} ${cy + s * .12} ${cx} ${cy + s}Q${cx - s * .12} ${cy + s * .12} ${cx - s} ${cy}Q${cx - s * .12} ${cy - s * .12} ${cx} ${cy - s}Z`;
+const cream = `fill="${P.C}" stroke="${P.E}" stroke-width="2.5"`;
+
+// 禮物暱稱（跟著禮物，不公開是誰的）
+const ART = {
+  '圍巾': `<rect x="16" y="26" width="68" height="20" rx="10" fill="${P.B}"/>${[24, 36, 48, 60, 72].map(x => `<rect x="${x}" y="27" width="5" height="18" fill="${P.O}" class="nb"/>`).join('')}<g transform="rotate(10 64 44)"><rect x="56" y="40" width="18" height="42" rx="3" fill="${P.B}"/>${[48, 58, 68].map(y => `<rect x="56" y="${y}" width="18" height="5" fill="${P.O}" class="nb"/>`).join('')}<path d="M58 82v8M63 82v9M68 82v8M72 82v7" stroke="${P.O}" stroke-width="2.5" stroke-linecap="round"/></g>`,
+  '熱可可': `<path d="M42 32q-5-6 0-12M54 32q-5-6 0-12" stroke="${P.N}" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M70 52h4a9 9 0 0 1 0 18h-4" stroke="${P.R}" stroke-width="7" fill="none"/><rect x="26" y="42" width="46" height="42" rx="6" fill="${P.R}"/><rect x="26" y="60" width="46" height="6" fill="${P.N}"/>${[33, 43, 53, 63].map(x => `<circle cx="${x + 1}" cy="42" r="7" fill="${P.P}"/>`).join('')}`,
+  '雪橇': `<path d="M20 38h38q18 0 18 22v8H28q-8 0-8-8z" fill="${P.R}"/><rect x="20" y="48" width="56" height="6" fill="${P.Y}"/><path d="M30 68v12M66 68v12" stroke="${P.N}" stroke-width="5"/><path d="M14 80h62q10 0 12-10" stroke="${P.N}" stroke-width="5" fill="none" stroke-linecap="round"/>`,
+  '薑餅': `<g fill="${P.B}"><circle cx="50" cy="26" r="13"/><rect x="18" y="40" width="64" height="13" rx="6.5"/><rect x="35" y="38" width="30" height="32" rx="10"/><rect x="33" y="60" width="13" height="28" rx="6.5" transform="rotate(12 39 74)"/><rect x="54" y="60" width="13" height="28" rx="6.5" transform="rotate(-12 61 74)"/></g><circle cx="45" cy="24" r="2.5" fill="${P.K}" class="nb"/><circle cx="55" cy="24" r="2.5" fill="${P.K}" class="nb"/><path d="M44 31q6 5 12 0" stroke="${P.K}" stroke-width="2.5" fill="none" stroke-linecap="round"/>${blush(41, 59, 29, 3.5)}<circle cx="50" cy="48" r="3.5" fill="${P.R}"/><circle cx="50" cy="60" r="3.5" fill="${P.R}"/>`,
+  '槲寄生': `<ellipse cx="35" cy="60" rx="24" ry="11" fill="${P.G}" transform="rotate(-50 35 60)"/><ellipse cx="65" cy="60" rx="24" ry="11" fill="${P.N}" transform="rotate(50 65 60)"/><circle cx="43" cy="38" r="7" fill="${P.R}"/><circle cx="57" cy="38" r="7" fill="${P.R}"/><circle cx="50" cy="27" r="7" fill="${P.R}"/>`,
+  '溜冰鞋': `<path d="M30 18h22v32l20 8q8 4 8 12v6H30z" fill="${P.R}"/><path d="M30 18h22v10H30z" fill="${P.C}"/><path d="M40 34l10 4M40 42l10 4" stroke="${P.C}" stroke-width="3" stroke-linecap="round"/><path d="M38 76v8M70 76v8" stroke="${P.Y}" stroke-width="4"/><path d="M20 86h62q8 0 10-8" stroke="${P.Y}" stroke-width="4.5" fill="none" stroke-linecap="round"/>`,
+  '雪花': `<g stroke="${P.G}" stroke-width="4" stroke-linecap="round" fill="none">${[0, 60, 120, 180, 240, 300].map(a => `<path transform="rotate(${a} 50 50)" d="M50 50V16M50 28l-9-8M50 28l9-8M50 40l-7-6M50 40l7-6"/>`).join('')}</g><circle cx="50" cy="50" r="5" fill="${P.G}"/>`,
+  '拐杖糖': `<path d="M62 88V34a14 14 0 0 0-28 0" stroke="${P.P}" stroke-width="13" fill="none" stroke-linecap="round"/><path d="M62 88V34a14 14 0 0 0-28 0" stroke="${P.R}" stroke-width="13" fill="none" stroke-dasharray="7 7"/>`,
+  '松果': `<rect x="47" y="10" width="6" height="14" rx="3" fill="${P.N}"/>${semi(50, 28, 24, P.Y)}${semi(50, 48, 19, P.Y)}${semi(50, 66, 13, P.Y)}<path d="M30 33h40M36 53h28" stroke="${P.R}" stroke-width="3" stroke-linecap="round"/>`,
+  '拉炮糖': `<rect x="32" y="36" width="36" height="28" rx="4" fill="${P.R}"/><path d="M32 50L14 34V66ZM68 50L86 34V66Z" fill="${P.P}"/><circle cx="22" cy="50" r="3" fill="${P.R}" class="nb"/><circle cx="78" cy="50" r="3" fill="${P.R}" class="nb"/><rect x="38" y="46" width="24" height="8" rx="4" fill="${P.P}"/>`,
+  '花圈': `<path d="M12 50a38 38 0 1 0 76 0a38 38 0 1 0-76 0ZM32 50a18 18 0 1 0 36 0a18 18 0 1 0-36 0Z" fill-rule="evenodd" fill="${P.G}"/>` + ring(16, 28, (x, y, i) => i % 3 ? '' : `<circle cx="${x}" cy="${y}" r="3.5" fill="${P.R}" class="nb"/>`) + `<path d="M50 84l-15-10v20zM50 84l15-10v20z" fill="${P.R}"/><circle cx="50" cy="84" r="5" fill="${P.R}"/>`,
+  '襪子': `<path d="M36 32h28v36q0 18-18 18H32q-14 0-14-11t14-11h4z" fill="${P.R}"/><path d="M36 64H32q-14 0-14 11t14 11h4z" fill="${P.N}"/><rect x="32" y="16" width="36" height="17" rx="5" ${cream}/><path d="${spark(42, 24.5, 3.5)}${spark(50, 24.5, 3.5)}${spark(58, 24.5, 3.5)}" fill="${P.R}" class="nb"/>`,
+  '蠟燭': `<path d="M50 10q12 13 0 24q-12-11 0-24z" fill="${P.Y}"/><path d="M50 34v8" stroke="${P.N}" stroke-width="3"/><rect x="36" y="42" width="28" height="46" rx="4" fill="${P.R}"/>`,
+  '聖誕卡': `<rect x="14" y="28" width="72" height="48" rx="4" fill="${P.C}" stroke="${P.E}" stroke-width="2.5"/><path d="M16 30L50 56L84 30" stroke="${P.E}" stroke-width="3" fill="none" stroke-linejoin="round"/><path d="M50 50c-6-8-16-2-10 6l10 8l10-8c6-8-4-14-10-6z" fill="${P.R}"/><path d="M22 70h16" stroke="${P.G}" stroke-width="3" stroke-linecap="round"/>`
+};
+
+// 每個人的頭像（和禮物暱稱是不同的一組，不會洩漏誰送哪份）
+const AVA = [
+  /* Gochi 雪人 */ `<circle cx="50" cy="70" r="22" fill="#ffffff" stroke="${P.E}" stroke-width="2"/><circle cx="50" cy="36" r="17" fill="#ffffff" stroke="${P.E}" stroke-width="2"/><circle cx="44" cy="33" r="2.4" fill="${P.K}" class="nb"/><circle cx="56" cy="33" r="2.4" fill="${P.K}" class="nb"/>${blush(39, 61, 40, 3.2)}<path d="M49 38l-11 6l12-1z" fill="${P.O}" class="nb"/><rect x="30" y="49" width="40" height="10" rx="4" fill="${P.B}"/>${[34, 42, 50, 58, 65].map(x => `<rect x="${x}" y="50" width="3.5" height="8" fill="${P.O}" class="nb"/>`).join('')}<path d="M64 52l22-6l2 7l-22 6z" fill="${P.B}"/><path d="M70 50l2 7M77 48l2 7" stroke="${P.O}" stroke-width="3"/><path d="M88 46l5-2M89 50l5 0M89 53l5 2" stroke="${P.O}" stroke-width="2" stroke-linecap="round"/>`,
+  /* Summer 小太陽 */ `<g stroke="${P.Y}" stroke-width="6" stroke-linecap="round">${[0, 45, 90, 135, 180, 225, 270, 315].map(a => `<path transform="rotate(${a} 50 50)" d="M50 10v10"/>`).join('')}</g><circle cx="50" cy="50" r="24" fill="${P.Y}"/><circle cx="42" cy="47" r="2.6" fill="${P.K}" class="nb"/><circle cx="58" cy="47" r="2.6" fill="${P.K}" class="nb"/>${blush(36, 64, 55, 4)}<path d="M44 56q6 6 12 0" stroke="${P.K}" stroke-width="2.6" fill="none" stroke-linecap="round"/>`,
+  /* Jessie 鋼琴 */ `<path d="M16 40q0-16 18-16h32q18 0 18 16v6H16z" fill="${P.K}"/><rect x="12" y="44" width="76" height="34" rx="4" fill="${P.R}"/><rect x="18" y="50" width="64" height="22" fill="#ffffff"/>${[26, 34, 42, 50, 58, 66, 74].map(x => `<path d="M${x} 50v22" stroke="${P.E}" stroke-width="1.5"/>`).join('')}${[24, 32, 48, 56, 64, 72].map(x => `<rect x="${x - 2}" y="50" width="4.5" height="12" fill="${P.K}" class="nb"/>`).join('')}<path d="M24 78v10M76 78v10" stroke="${P.B}" stroke-width="5" stroke-linecap="round"/><path d="M58 16l4 10M58 16q8 2 10-2" stroke="${P.K}" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="57" cy="28" r="4" fill="${P.K}" class="nb"/>`,
+  /* Rui 水晶球 */ `<circle cx="50" cy="44" r="30" fill="${P.P}"/><path d="M36 62L42 46L48 62Z" fill="${P.G}"/><rect x="50" y="52" width="14" height="10" fill="${P.Y}"/><path d="M50 52l7-7l7 7z" fill="${P.R}"/><rect x="22" y="60" width="56" height="6" fill="${P.C}"/><path d="M26 70h48l6 18H20z" fill="${P.Y}"/><path d="M30 88l6-12l6 12zM44 88l6-12l6 12zM58 88l6-12l6 12z" fill="${P.R}"/><circle cx="38" cy="30" r="2" fill="${P.C}" class="nb"/><circle cx="58" cy="26" r="2" fill="${P.C}" class="nb"/><circle cx="66" cy="40" r="2" fill="${P.C}" class="nb"/>`,
+  /* Kaka 聖誕樹 */ `<path d="M50 14L72 46H62L80 78H20L38 46H28Z" fill="${P.G}"/><rect x="46" y="78" width="8" height="12" fill="${P.B}"/><path d="${star(50, 12, 8, 3.5)}" fill="${P.Y}"/>${[[45, 38], [56, 56], [40, 66], [62, 70], [50, 50]].map(([x, y]) => `<circle cx="${x}" cy="${y}" r="3.5" fill="${P.R}" class="nb"/>`).join('')}`,
+  /* Nina 麋鹿 */ `<path d="M38 38q-4-14-12-24M31 24l-9-2M34 30l-8 4M62 38q4-14 12-24M69 24l9-2M66 30l8 4" stroke="${P.B}" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="25" cy="44" rx="10" ry="6" fill="${P.T}" transform="rotate(-20 25 44)"/><ellipse cx="75" cy="44" rx="10" ry="6" fill="${P.T}" transform="rotate(20 75 44)"/><path d="M30 40h40q2 26-6 38q-6 8-14 8t-14-8q-8-12-6-38z" fill="${P.T}"/><circle cx="42" cy="54" r="2.5" fill="${P.K}" class="nb"/><circle cx="58" cy="54" r="2.5" fill="${P.K}" class="nb"/><circle cx="50" cy="72" r="9" fill="${P.R}"/>`,
+  /* Bruce 聖誕老人 */ `<path d="M28 42L52 12L72 42Z" fill="${P.R}"/><circle cx="54" cy="13" r="6" ${cream}/><rect x="26" y="38" width="48" height="10" rx="5" ${cream}/><rect x="32" y="48" width="36" height="14" fill="${P.S}"/><circle cx="43" cy="54" r="2.5" fill="${P.K}" class="nb"/><circle cx="57" cy="54" r="2.5" fill="${P.K}" class="nb"/>${blush(37, 63, 58, 3.5)}<path d="M28 60h44v6q0 24-22 24t-22-24z" ${cream}/><circle cx="50" cy="62" r="4" fill="${P.R}"/>`,
+  /* June 鈴鐺 */ `<circle cx="50" cy="18" r="6" fill="none" stroke="${P.Y}" stroke-width="4"/><path d="M50 24c-15 0-21 13-21 28v12l-7 9h56l-7-9V52c0-15-6-28-21-28z" fill="${P.R}"/><rect x="29" y="60" width="42" height="6" fill="${P.Y}"/><circle cx="50" cy="80" r="7" fill="${P.Y}"/>`,
+  /* Daniel 眼鏡 */ `<circle cx="30" cy="54" r="16" fill="#e3eef0" stroke="${P.K}" stroke-width="5"/><circle cx="70" cy="54" r="16" fill="#e3eef0" stroke="${P.K}" stroke-width="5"/><path d="M46 52q4-6 8 0" stroke="${P.K}" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M14 50L6 40M86 50L94 40" stroke="${P.K}" stroke-width="5" stroke-linecap="round"/><path d="M22 48q4-6 10-6M62 48q4-6 10-6" stroke="#ffffff" stroke-width="3" fill="none" stroke-linecap="round"/>`,
+  /* Peggy 禮物 */ `<rect x="24" y="44" width="52" height="42" fill="${P.P}"/><rect x="20" y="36" width="60" height="10" fill="${P.P}"/><rect x="46" y="36" width="8" height="50" fill="${P.R}"/><path d="M50 36L32 24V42ZM50 36L68 24V42Z" fill="${P.R}"/>`,
+  /* 品涵 毛帽 */ `<path d="M22 66A28 28 0 0 1 78 66Z" fill="${P.P}"/><path d="M30 50h40M26 58h48" stroke="${P.R}" stroke-width="4"/><rect x="18" y="64" width="64" height="16" rx="6" fill="${P.R}"/><circle cx="50" cy="32" r="9" ${cream}/>`,
+  /* 冠心 手套 */ `<ellipse cx="30" cy="50" rx="8" ry="13" fill="${P.G}" transform="rotate(-25 30 50)"/><rect x="33" y="16" width="34" height="56" rx="17" fill="${P.G}"/><rect x="29" y="66" width="42" height="18" rx="6" ${cream}/><path d="M38 32h24M38 42h24" stroke="${P.R}" stroke-width="3"/>`,
+  /* 小妃 花 */ `<path d="M50 56q-2 22 2 34" stroke="${P.G}" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="78" rx="12" ry="6" fill="${P.G}" transform="rotate(-30 38 78)"/>${[0, 72, 144, 216, 288].map(a => `<ellipse cx="50" cy="22" rx="11" ry="14" fill="${P.P}" transform="rotate(${a} 50 38)"/>`).join('')}<circle cx="50" cy="38" r="10" fill="${P.Y}"/>`,
+  /* 逸婷 星星 */ `<path d="${star(46, 54, 36, 15)}" fill="${P.Y}"/><path d="${spark(80, 20, 11)}" fill="${P.P}"/>`
+];
+// 三種禮物主題
+const THEME = {
+  A: /* 設計小廢物：聖誕之星 */ `<g stroke="${P.Y}" stroke-width="4" stroke-linecap="round">${[[50, 4, 50, 12], [14, 30, 22, 34], [86, 30, 78, 34], [24, 86, 30, 80], [76, 86, 70, 80]].map(([a, b, c, d]) => `<path d="M${a} ${b}L${c} ${d}"/>`).join('')}</g><path d="${star(50, 52, 38, 17)}" fill="${P.Y}" stroke="${P.B}" stroke-width="2.5" stroke-linejoin="round"/><circle cx="43" cy="52" r="2.8" fill="${P.K}" class="nb"/><circle cx="57" cy="52" r="2.8" fill="${P.K}" class="nb"/>${blush(37, 63, 59, 3.5)}<path d="M45 60q5 5 10 0" stroke="${P.K}" stroke-width="2.5" fill="none" stroke-linecap="round"/><path d="${spark(84, 14, 7)}" fill="#fff6d8" stroke="${P.Y}" stroke-width="1.5"/>`,
+  B: /* 午茶小夥伴：咖啡杯和蛋糕 */ `<path d="M30 30q-4-6 0-12M42 30q-4-6 0-12" stroke="${P.K}" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="38" cy="80" rx="30" ry="7" fill="${P.C}"/><path d="M58 50h4a9 9 0 0 1 0 18h-4" stroke="${P.E}" stroke-width="10" fill="none"/><path d="M58 50h4a9 9 0 0 1 0 18h-4" stroke="${P.P}" stroke-width="5" fill="none"/><path d="M16 38h44v24q0 16-16 16H32q-16 0-16-16z" fill="${P.P}"/><ellipse cx="38" cy="38" rx="22" ry="5" fill="${P.B}"/><path d="M33 54q5-5 5 0q0-5 5 0q0 5-5 8q-5-3-5-8z" fill="${P.C}" class="nb"/><path d="M66 70l22-10v18H66z" fill="${P.C}"/><path d="M66 70l22-10v6l-22 9z" fill="${P.P}"/><circle cx="82" cy="58" r="4" fill="${P.R}"/>`,
+  C: /* 桌面小幫手：筆筒 */ `<path d="M34 50L26 14l7-2l7 38z" fill="${P.Y}"/><path d="M26 14l7-2l-2-6l-6 2z" fill="${P.P}"/><rect x="46" y="12" width="9" height="40" rx="2" fill="${P.R}"/><path d="M46 12l4.5-8l4.5 8z" fill="${P.C}"/><path d="M62 50l6-36l8 1l-6 36z" fill="${P.G}"/><rect x="20" y="46" width="60" height="44" rx="8" fill="${P.N}"/><rect x="30" y="58" width="40" height="18" rx="4" fill="${P.C}"/><path d="M36 67h28" stroke="${P.N}" stroke-width="3" stroke-linecap="round"/>`
+};
+const svg = (inner, cls) => `<svg class="ico ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g filter="url(#hand)">${inner}</g></svg>`;
+const icon = c => ART[c] ? svg(ART[c], 'gift') : '';
+const themeIcon = k => THEME[k] ? svg(THEME[k], 'th') : '';
+const avatar = n => AVA[n - 1] ? svg(AVA[n - 1], 'ava') : '';
+document.querySelectorAll('[data-theme-icon]').forEach(el => el.innerHTML = themeIcon(el.dataset.themeIcon));
+
 let people = {}, wishes = {}, draw = null, db = null;
 let editing = null, draft = null, justSaved = null, pinMode = false;
 const unlock = {};
 let me = 0, picks = [], confirmReset = false, lastShown = '', rolling = false;
 
-const tag = t => T[t] ? `<span class="tag ${t}">${t} ${T[t]}</span>` : '';
+const tag = t => T[t] ? `<span class="tag ${t}">${themeIcon(t)}${T[t]}</span>` : '';
 const adj = a => `<div class="adj">${(a || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
 const ok = p => p && T[p.type] && (p.adj || []).filter(Boolean).length === 3;
 const registered = () => Array.from({ length: N }, (_, i) => i + 1).filter(n => ok(people[n]));
@@ -209,22 +309,22 @@ const registered = () => Array.from({ length: N }, (_, i) => i + 1).filter(n => 
 function renderStats() {
   const reg = registered(), c = { A: 0, B: 0, C: 0 };
   reg.forEach(n => c[people[n].type]++);
-  $('#stats').innerHTML = `<div class="stat"><div class="row"><span class="lab">已介紹</span><span class="v num">${reg.length}<small style="font-size:16px">/${N}</small></span></div><div class="bar"><i style="width:${reg.length / N * 100}%;background:var(--pine)"></i></div></div>` +
+  $('#stats').innerHTML = `<div class="stat"><div class="row"><span class="lab">已介紹</span><span class="v num">${reg.length}<small style="font-size:16px">/${N}</small></span></div><div class="bar"><i style="width:${reg.length / N * 100}%;background:var(--green)"></i></div></div>` +
     ['A', 'B', 'C'].map(k => `<div class="stat"><div class="row">${tag(k)}<span class="v num">${c[k]}</span></div><div class="bar"><i style="width:${reg.length ? c[k] / reg.length * 100 : 0}%;background:var(--${k.toLowerCase()})"></i></div></div>`).join('');
 }
 function viewCard(n) {
   const done = ok(people[n]);
-  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+  return `<div class="top">${avatar(n)}<div class="nm">${esc(nm(n))}</div></div>
     <div class="st ${done ? 'ok' : ''}">${done ? '已介紹禮物' : '還沒填'}</div>
     ${justSaved === n ? `<div class="code">已儲存！之後修改或許願都要用你的 PIN，記得別告訴別人</div>` : ''}
     <button class="edit" data-edit="${n}">${done ? '修改（需要 PIN）' : '介紹我的禮物'}</button>`;
 }
 function editCard(n) {
   const d = draft;
-  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+  return `<div class="top">${avatar(n)}<div class="nm">${esc(nm(n))}</div></div>
     <div><label style="margin-bottom:6px">禮物類型</label>
       <div class="pick" role="group" aria-label="禮物類型">${['A', 'B', 'C'].map(k =>
-        `<button type="button" class="${k}" data-type="${k}" aria-pressed="${d.type === k}">${k}<br>${T[k]}</button>`).join('')}</div></div>
+        `<button type="button" class="${k}" data-type="${k}" aria-pressed="${d.type === k}" aria-label="${T[k]}">${themeIcon(k)}<span style="font-size:13px;white-space:nowrap">${T[k]}</span></button>`).join('')}</div></div>
     <label>三個形容詞<span class="three">${[0, 1, 2].map(i =>
       `<input id="f-a${i}" maxlength="8" value="${esc(d.adj[i])}" autocomplete="off" placeholder="${['療癒', '實用', '會發光'][i]}" aria-label="形容詞 ${i + 1}">`).join('')}</span></label>
     ${unlock[n] ? '' : `<label>設定 4 位數 PIN <small>之後修改、許願都要用，別告訴別人</small><input id="f-pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>`}
@@ -243,7 +343,7 @@ function renderGrid() {
   renderStats();
 }
 function pinCard(n, where) {
-  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+  return `<div class="top">${avatar(n)}<div class="nm">${esc(nm(n))}</div></div>
     <label>輸入你的 4 位數 PIN<input id="${where}-pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
     <p class="err" id="${where}-err"></p>
     <div class="acts"><button class="save" data-unlock="${n}" data-where="${where}">確認</button>${where === 'f' ? '<button class="cancel" data-cancel>取消</button>' : ''}</div>`;
@@ -319,7 +419,7 @@ function setMe(n) {
 function renderWish() {
   const body = $('#wish-body');
   const done = Object.keys(wishes).map(Number);
-  $('#who-done').innerHTML = `<span style="border:0;background:none;padding-left:0">已許願 ${done.length}/${N}：</span>` + NAMES.map((x, i) => `<span class="${done.includes(i + 1) ? 'y' : ''}">${esc(x)}</span>`).join('');
+  $('#who-done').innerHTML = `<span class="lbl">已許願 ${done.length}/${N}：</span>` + NAMES.map((x, i) => `<span class="${done.includes(i + 1) ? 'y' : ''}">${avatar(i + 1)}${esc(x)}</span>`).join('');
   if (!me) { body.innerHTML = '<p class="note">選好名字後，這裡會出現大家的禮物。</p>'; return; }
   if (!ok(people[me])) { body.innerHTML = '<p class="note">請先在步驟 1 介紹你的禮物、設定 PIN，才能許願。</p>'; return; }
   if (!unlock[me]) {
@@ -329,13 +429,13 @@ function renderWish() {
   const list = registered().filter(n => n !== me);
   if (!list.length) { body.innerHTML = '<p class="note">還沒有其他人介紹禮物，晚點再回來看看。</p>'; return; }
   body.innerHTML = `
-    <div class="tray">${[0, 1, 2].map(i => `<div class="slot ${picks[i] ? 'on' : ''}"><i>${i + 1}</i>${picks[i] ? esc(picks[i]) : '<span class="note">尚未選</span>'}</div>`).join('')}
+    <div class="tray">${[0, 1, 2].map(i => `<div class="slot ${picks[i] ? 'on' : ''}"><i>${i + 1}</i>${picks[i] ? icon(picks[i]) + esc(picks[i]) : '<span class="note">尚未選</span>'}</div>`).join('')}
       <button class="save" id="wish-save" ${picks.length ? '' : 'disabled'}>送出願望</button></div>
     <p class="note" style="margin-bottom:12px">目前有 ${list.length} 份禮物可以選${registered().length < N ? '，還有人沒介紹完，之後可以回來改' : ''}。再點一次可以取消。</p>
     <div class="gifts">${list.map(n => {
       const c = codeOf(n), r = picks.indexOf(c);
       return `<button class="gc" data-code="${c}" aria-pressed="${r >= 0}">${r >= 0 ? `<span class="rk">${r + 1}</span>` : ''}
-        <span class="cw">${c}</span>${tag(people[n].type)}${adj(people[n].adj)}</button>`;
+        <span class="hd">${icon(c)}<span class="cw">${c}</span></span>${tag(people[n].type)}${adj(people[n].adj)}</button>`;
     }).join('')}</div>`;
 }
 $('#me').addEventListener('change', e => setMe(+e.target.value));
@@ -412,29 +512,27 @@ function renderDraw() {
   }
   const { map, order, step, phase } = draw, L = order.length, done = Math.min(step, L);
   prog.innerHTML = `<span>已揭曉 ${done} / ${L}</span><div class="pb"><i style="width:${done / L * 100}%"></i></div>`;
-  log.innerHTML = order.slice(0, done).map(r => { const g = map[r]; return `<li><span>${esc(nm(r))} 拿到「${codeOf(g)}」· ${esc(nm(g))} 送的</span><span class="k">${rankOf(r, g)}</span></li>`; }).reverse().join('');
+  log.innerHTML = order.slice(0, done).map(r => { const g = map[r]; return `<li>${icon(codeOf(g))}<span>${esc(nm(r))} 拿到「${codeOf(g)}」· ${esc(nm(g))} 送的</span></li>`; }).reverse().join('');
   rs.innerHTML = confirmReset
     ? `<span>確定要清空結果重新配對？</span><button class="danger" id="reset-yes">確定</button><button id="reset-no">取消</button>`
     : `<button id="reset-ask">清空結果重新配對</button>`;
   if (step >= L) {
-    const top = order.filter(r => rankOf(r, map[r]) === '第 1 志願').length;
-    const any = order.filter(r => rankOf(r, map[r]).startsWith('第')).length;
-    st.innerHTML = `<div class="big">全部揭曉，聖誕快樂！</div><p class="who">${top} 人拿到第 1 志願，${any} 人拿到前三志願</p>`;
+    st.innerHTML = `<span class="sub" style="font-size:40px;margin:0">Merry Christmas!</span><div class="big">全部揭曉，聖誕快樂！</div><p class="who">下方是完整的交換結果</p>`;
     lastShown = 'end'; return;
   }
   const r = order[step], g = map[r], gp = people[g] || {};
   if (phase === 0) {
-    st.innerHTML = `<div class="who">第 ${step + 1} 位</div><div class="big">${esc(nm(r))} 會拿到哪一份？</div>
+    st.innerHTML = `<div class="who">第 ${step + 1} 位</div><div class="big">${avatar(r)}${esc(nm(r))} 會拿到哪一份？</div>
       <div class="ball">?</div><button class="go" id="act-roll">揭曉禮物</button>`;
   } else {
     const roll = phase === 1 && lastShown === `${step}-0` && !reduce;
-    st.innerHTML = `<div class="who">${esc(nm(r))} 拿到</div>
-      <div class="ball ${roll ? 'roll' : ''}" id="ball">${roll ? '?' : codeOf(g)}</div>
+    st.innerHTML = `<div class="who">${avatar(r)}${esc(nm(r))} 拿到</div>
+      <div class="ball ${roll ? 'roll' : ''}" id="ball" ${roll ? `data-spin="${step}"` : ''}>${roll ? '?' : icon(codeOf(g))}</div>
       <div id="after" ${roll ? 'hidden' : ''} style="display:grid;gap:12px;justify-items:center">
-        <span class="rank">${rankOf(r, g)}</span>${tag(gp.type)}${adj(gp.adj)}
+        <div class="cname">${codeOf(g)}</div>${tag(gp.type)}${adj(gp.adj)}
         ${phase === 1
           ? `<p class="who">先猜猜是誰送的？</p><button class="go alt" id="act-reveal">揭曉送禮人</button>`
-          : `<div class="giver">送禮人是 <b>${esc(nm(g))}</b></div><button class="go" id="act-next">${step + 1 < L ? '下一位' : '看全部結果'}</button>`}
+          : `<div class="giver">送禮人是 ${avatar(g)}<b>${esc(nm(g))}</b></div><button class="go" id="act-next">${step + 1 < L ? '下一位' : '看全部結果'}</button>`}
       </div>`;
     if (roll) spin(codeOf(g));
   }
@@ -442,12 +540,12 @@ function renderDraw() {
 }
 function spin(final) {
   if (rolling) return; rolling = true;
-  const pool = draw.order.map(codeOf), t0 = performance.now();
+  const pool = draw.order.map(codeOf), t0 = performance.now(), tok = String(draw.step);
   const id = setInterval(() => {
-    const b = $('#ball'); if (!b) { clearInterval(id); rolling = false; return; }
-    b.textContent = pool[Math.floor(Math.random() * pool.length)];
+    const b = $('#ball'); if (!b || b.dataset.spin !== tok) { clearInterval(id); rolling = false; return; }
+    b.innerHTML = icon(pool[Math.floor(Math.random() * pool.length)]);
     if (performance.now() - t0 > 1500) {
-      clearInterval(id); rolling = false; b.textContent = final; b.classList.remove('roll');
+      clearInterval(id); rolling = false; b.innerHTML = icon(final); b.classList.remove('roll');
       const a = $('#after'); if (a) a.hidden = false;
     }
   }, 80);

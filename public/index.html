@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>聖誕交換禮物</title>
+<meta name="claude:search" content="A shared page for a 14-person Christmas gift exchange in three steps. Each person describes their gift with a theme and three adjectives under a secret Christmas code word, then everyone anonymously ranks the gifts they want most, and the page matches gifts to wishes so nobody gets their own and reveals the results one by one. Like a Secret Santa or wish-list draw, in pine green, red and gold.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Noto+Sans+TC:wght@400;500;700;900&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbf8f2,#0b1a14);--card:light-dark(#ffffff,#132a20);--ink:light-dark(#17261f,#eef3ef);--mute:light-dark(#5d6b63,#a6b5ac);--line:light-dark(#e4ddcf,#24402f);--soft:light-dark(#f1ece2,#1c3a2c);--pine:#12452f;--pine2:#0d3524;--red:#c8302b;--gold:#e9b949;--a:#c8302b;--b:#b46f12;--c:#1d7a5a;--atint:light-dark(#fbe7e5,#3a1a18);--btint:light-dark(#fbefd9,#3a2a12);--ctint:light-dark(#dff1e8,#123a2a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+button,select{font:inherit;cursor:pointer;border:0;border-radius:12px;min-height:44px;padding:0 18px;font-weight:700}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+input{font:inherit;font-size:16px;width:100%;min-height:44px;padding:8px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+.num{font-family:Fredoka,sans-serif}
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;padding:3px 10px;border-radius:99px;white-space:nowrap}
+.tag.A{background:var(--atint);color:var(--a)}.tag.B{background:var(--btint);color:var(--b)}.tag.C{background:var(--ctint);color:var(--c)}
+.adj{display:flex;gap:6px;flex-wrap:wrap}.adj span{background:var(--soft);border-radius:8px;padding:2px 10px;font-size:15px;font-weight:500}
+.note{font-size:14px;color:var(--mute);margin:0}.note.warn{color:var(--red);font-weight:700}
+section{padding:clamp(32px,5vw,56px) 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:20px}
+.head h2{font-size:clamp(26px,4vw,36px);font-weight:900}
+.head .step{font-family:Fredoka,sans-serif;color:var(--red);font-size:18px;display:block;margin-bottom:4px}
+.head p{margin:6px 0 0;color:var(--mute);max-width:60ch}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--pine);color:#f4efe2;padding:clamp(28px,5vw,48px) 0 clamp(24px,4vw,40px);position:relative;overflow:hidden}
+header::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 92% 10%,rgba(233,185,73,.28) 0 2px,transparent 3px) 0 0/46px 46px,radial-gradient(circle at 30% 60%,rgba(255,255,255,.12) 0 1.5px,transparent 2.5px) 0 0/34px 34px;pointer-events:none}
+header .wrap{position:relative;z-index:1}
+.kick{color:var(--gold);font-weight:700;font-size:15px;margin-bottom:8px}
+header h1{font-size:clamp(32px,6vw,52px);font-weight:900;letter-spacing:.02em}
+.lede{margin:12px 0 0;max-width:62ch;color:#d9e3dc}.lede b{color:var(--gold)}
+.themes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px}
+.theme{background:var(--pine2);border-radius:16px;padding:16px 18px;border-top:4px solid var(--k)}
+.theme .l{font-family:Fredoka,sans-serif;font-size:30px;color:var(--k);line-height:1}
+.theme h3{font-size:19px;margin:6px 0 4px;color:#fff}
+.theme p{margin:0;font-size:14px;color:#c9d6ce}
+.theme.A{--k:#f06b5f}.theme.B{--k:var(--gold)}.theme.C{--k:#58c79a}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:20px}
+.steps a{display:flex;gap:12px;align-items:center;text-decoration:none;color:#f4efe2;border:1.5px solid rgba(244,239,226,.3);border-radius:14px;padding:10px 14px;min-height:56px}
+.steps a b{font-family:Fredoka,sans-serif;font-size:26px;color:var(--gold);flex:none}
+.steps a span{font-size:15px;line-height:1.3}
+.steps a small{display:block;color:#b9c9bf;font-size:13px}
+@media(max-width:760px){.themes,.steps{grid-template-columns:minmax(0,1fr)}}
+</style>
+<header>
+  <div class="wrap">
+    <div class="kick">客主團隊 Christmas 交換禮物 · 14 人</div>
+    <h1>聖誕交換禮物</h1>
+    <p class="lede">每人準備一份 <b>NT$300 以上</b> 的禮物，三種主題選一種。用三個形容詞介紹你的禮物，大家看形容詞匿名許願，最後依照願望配對，保證不會拿到自己的。</p>
+    <div class="themes">
+      <div class="theme A"><div class="l">A</div><h3>設計小廢物</h3><p>憑美感挑、自己也會喜歡的設計小物，擺著或拿出來玩都療癒</p></div>
+      <div class="theme B"><div class="l">B</div><h3>午茶小夥伴</h3><p>喝咖啡、配點心時用得上的小物</p></div>
+      <div class="theme C"><div class="l">C</div><h3>桌面小幫手</h3><p>能讓辦公桌更整齊、提升效率的物件</p></div>
+    </div>
+    <nav class="steps">
+      <a href="#gift"><b>1</b><span>介紹禮物<small>選類型、寫三個形容詞</small></span></a>
+      <a href="#wish"><b>2</b><span>匿名許願<small>挑三份最想要的禮物</small></span></a>
+      <a href="#draw"><b>3</b><span>配對揭曉<small>當天一起看結果</small></span></a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:22px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.stat .row{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.stat .v{font-family:Fredoka,sans-serif;font-size:30px;line-height:1}
+.stat .lab{font-size:14px;font-weight:700}
+.bar{height:8px;border-radius:99px;background:var(--line);margin-top:10px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:99px;transition:width .4s}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;display:flex;flex-direction:column;gap:10px}
+.card.done{border-color:transparent;box-shadow:0 0 0 2px var(--pine) inset}
+.card .top{display:flex;align-items:center;gap:12px}
+.card .num{font-size:30px;color:var(--pine);background:light-dark(#eaf2ec,#1c3a2c);width:52px;height:52px;border-radius:14px;display:grid;place-items:center;flex:none}
+:root[data-theme=dark] .card .num{color:#9fe0bf}
+.card .nm{font-size:20px;font-weight:700;overflow-wrap:anywhere}
+.card .st{font-size:14px;color:var(--mute)}.card .st.ok{color:var(--c);font-weight:700}
+.card .edit{background:var(--soft);color:var(--ink);margin-top:auto}
+.card label{font-size:14px;font-weight:700;display:grid;gap:6px}
+.code{background:var(--btint);border-radius:12px;padding:10px 12px;font-size:14px}
+.code b{font-size:22px;color:var(--b);display:block}
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.pick button{padding:4px;background:var(--bg);color:var(--ink);border:1.5px solid var(--line);font-size:14px;line-height:1.25}
+.pick button[aria-pressed=true].A{background:var(--a);border-color:var(--a);color:#fff}
+.pick button[aria-pressed=true].B{background:var(--b);border-color:var(--b);color:#fff}
+.pick button[aria-pressed=true].C{background:var(--c);border-color:var(--c);color:#fff}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.three input{padding:8px;text-align:center}
+.acts{display:flex;gap:8px}
+.acts .save{background:var(--pine);color:#fff;flex:1}
+.acts .cancel{background:transparent;color:var(--mute);border:1.5px solid var(--line)}
+.err{color:var(--red);font-size:13px;margin:0;min-height:1em}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}}
+</style>
+<section id="gift">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="step">STEP 1</span><h2>介紹你的禮物</h2><p>點自己的名字，選禮物類型，再用三個形容詞描述它。第一次填寫時請設定一組 <b>4 位數 PIN</b>，之後修改和許願都要用到，別人就看不到你寫了什麼。</p></div>
+      <p class="note" id="sync">連線中…</p>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+#wish{background:var(--soft)}
+.me{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:16px}
+.me label{font-weight:700}
+.me select{background:var(--card);color:var(--ink);border:1.5px solid var(--line);font-size:16px;min-width:200px}
+.tray{position:sticky;top:0;z-index:5;background:var(--soft);padding:10px 0;display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.slot{flex:1 1 150px;display:flex;gap:8px;align-items:center;background:var(--card);border:1.5px dashed var(--line);border-radius:12px;padding:8px 12px;min-height:48px;font-weight:700}
+.slot.on{border-style:solid;border-color:var(--red)}
+.slot i{font-style:normal;font-family:Fredoka,sans-serif;color:var(--red);font-size:20px}
+.tray .save{background:var(--red);color:#fff}
+.gifts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px}
+.gc{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;text-align:left;color:var(--ink);display:flex;flex-direction:column;gap:10px;font-weight:400;position:relative;min-height:140px}
+.gc .cw{font-size:24px;font-weight:900}
+.gc[aria-pressed=true]{border-color:var(--red);box-shadow:0 6px 18px rgba(200,48,43,.18)}
+.gc .rk{position:absolute;top:10px;right:10px;width:34px;height:34px;border-radius:50%;background:var(--red);color:#fff;display:grid;place-items:center;font-family:Fredoka,sans-serif;font-size:18px}
+.who-done{margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.who-done span{font-size:14px;padding:3px 10px;border-radius:99px;background:var(--card);border:1px solid var(--line);color:var(--mute)}
+.who-done span.y{background:var(--pine);color:#fff;border-color:var(--pine)}
+</style>
+<section id="wish">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="step">STEP 2</span><h2>匿名許願</h2><p>選你的名字並輸入 PIN，再從大家的禮物裡依序點三份最想要的（第 1 志願最想要）。每份禮物只顯示聖誕暱稱，看不到是誰送的，你的願望也不會公開。</p></div>
+    </div>
+    <div class="me"><label for="me">我是</label><select id="me"></select><span class="note" id="wish-msg"></span></div>
+    <div id="wish-body"></div>
+    <div class="who-done" id="who-done"></div>
+  </div>
+</section>
+
+<style>
+#draw{background:var(--pine);color:#f4efe2}
+#draw .head p{color:#c9d6ce}#draw .head .step{color:var(--gold)}
+.stage{background:#f7f2e6;color:#17261f;border-radius:24px;padding:clamp(20px,4vw,40px);text-align:center;min-height:340px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;box-shadow:0 0 0 6px rgba(233,185,73,.35)}
+.stage .who{font-size:15px;color:#5d6b63;font-weight:700}
+.stage .big{font-size:clamp(28px,6vw,44px);font-weight:900;line-height:1.15;overflow-wrap:anywhere}
+.ball{font-size:clamp(34px,8vw,60px);font-weight:900;line-height:1;color:#fff;background:var(--red);min-width:clamp(170px,36vw,260px);padding:0 24px;aspect-ratio:1;border-radius:50%;display:grid;place-items:center;box-shadow:inset 0 -10px 0 rgba(0,0,0,.15),0 10px 30px rgba(200,48,43,.35)}
+.ball.roll{animation:wob .12s infinite alternate}
+@keyframes wob{from{transform:rotate(-6deg) scale(.98)}to{transform:rotate(6deg) scale(1.02)}}
+.stage .adj span{background:#fff;color:#17261f;font-size:17px;border:1px solid #e4ddcf}
+.rank{font-weight:900;color:var(--red);font-size:18px}
+.stage .go{background:var(--red);color:#fff;font-size:18px;padding:0 28px;min-height:52px}
+.stage .go.alt{background:var(--pine)}
+.giver{font-size:22px;font-weight:700}.giver b{color:var(--red)}
+.prog{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin:18px 0 10px}
+.prog .pb{flex:1 1 200px;height:10px;background:var(--pine2);border-radius:99px;overflow:hidden}
+.prog .pb i{display:block;height:100%;background:var(--gold);transition:width .4s}
+.log{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:8px}
+.log li{background:var(--pine2);border-radius:12px;padding:10px 14px;display:flex;gap:10px;align-items:center;font-size:15px;flex-wrap:wrap}
+.log .k{color:var(--gold);font-weight:700;margin-left:auto}
+.reset{display:flex;gap:10px;justify-content:flex-end;margin-top:18px;flex-wrap:wrap;align-items:center}
+.reset button{background:transparent;color:#c9d6ce;border:1.5px solid rgba(244,239,226,.35);font-weight:500}
+.reset button.danger{background:var(--red);color:#fff;border-color:var(--red)}
+</style>
+<section id="draw">
+  <div class="wrap">
+    <div class="head">
+      <div><span class="step">STEP 3</span><h2>配對揭曉</h2><p>系統會盡量讓每個人拿到前幾志願，而且不會拿到自己的禮物。當天投影出來一個一個揭曉，揭曉送禮人後，就由送禮人把禮物交給對方。</p></div>
+    </div>
+    <div class="stage" id="stage"></div>
+    <div class="prog" id="prog"></div>
+    <ul class="log" id="log"></ul>
+    <div class="reset" id="reset"></div>
+  </div>
+</section>
+
+<script>
+{
+const NAMES = ['Gochi', 'Summer', 'Jessie', 'Rui', 'Kaka', 'Nina', 'Bruce', 'June', 'Daniel', 'Peggy', '品涵', '冠心', '小妃', '逸婷'];
+const CODES = ['麋鹿', '熱可可', '雪橇', '薑餅', '槲寄生', '鈴鐺', '雪花', '拐杖糖', '松果', '星星', '花圈', '襪子', '蠟燭', '雪人'];
+const N = NAMES.length;
+const T = { A: '設計小廢物', B: '午茶小夥伴', C: '桌面小幫手' };
+const pid = n => 'n' + String(n).padStart(2, '0');
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const nm = n => NAMES[n - 1] || '#' + n;
+const codeOf = n => CODES[n - 1];
+const byCode = c => CODES.indexOf(c) + 1;
+
+let people = {}, wishes = {}, draw = null, db = null;
+let editing = null, draft = null, justSaved = null, pinMode = false;
+const unlock = {};
+let me = 0, picks = [], confirmReset = false, lastShown = '', rolling = false;
+
+const tag = t => T[t] ? `<span class="tag ${t}">${t} ${T[t]}</span>` : '';
+const adj = a => `<div class="adj">${(a || []).map(x => `<span>${esc(x)}</span>`).join('')}</div>`;
+const ok = p => p && T[p.type] && (p.adj || []).filter(Boolean).length === 3;
+const registered = () => Array.from({ length: N }, (_, i) => i + 1).filter(n => ok(people[n]));
+
+/* ---------- step 1 ---------- */
+function renderStats() {
+  const reg = registered(), c = { A: 0, B: 0, C: 0 };
+  reg.forEach(n => c[people[n].type]++);
+  $('#stats').innerHTML = `<div class="stat"><div class="row"><span class="lab">已介紹</span><span class="v num">${reg.length}<small style="font-size:16px">/${N}</small></span></div><div class="bar"><i style="width:${reg.length / N * 100}%;background:var(--pine)"></i></div></div>` +
+    ['A', 'B', 'C'].map(k => `<div class="stat"><div class="row">${tag(k)}<span class="v num">${c[k]}</span></div><div class="bar"><i style="width:${reg.length ? c[k] / reg.length * 100 : 0}%;background:var(--${k.toLowerCase()})"></i></div></div>`).join('');
+}
+function viewCard(n) {
+  const done = ok(people[n]);
+  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+    <div class="st ${done ? 'ok' : ''}">${done ? '已介紹禮物' : '還沒填'}</div>
+    ${justSaved === n ? `<div class="code">已儲存！之後修改或許願都要用你的 PIN，記得別告訴別人</div>` : ''}
+    <button class="edit" data-edit="${n}">${done ? '修改（需要 PIN）' : '介紹我的禮物'}</button>`;
+}
+function editCard(n) {
+  const d = draft;
+  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+    <div><label style="margin-bottom:6px">禮物類型</label>
+      <div class="pick" role="group" aria-label="禮物類型">${['A', 'B', 'C'].map(k =>
+        `<button type="button" class="${k}" data-type="${k}" aria-pressed="${d.type === k}">${k}<br>${T[k]}</button>`).join('')}</div></div>
+    <label>三個形容詞<span class="three">${[0, 1, 2].map(i =>
+      `<input id="f-a${i}" maxlength="8" value="${esc(d.adj[i])}" autocomplete="off" placeholder="${['療癒', '實用', '會發光'][i]}" aria-label="形容詞 ${i + 1}">`).join('')}</span></label>
+    ${unlock[n] ? '' : `<label>設定 4 位數 PIN <small>之後修改、許願都要用，別告訴別人</small><input id="f-pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>`}
+    <p class="err" id="f-err"></p>
+    <div class="acts"><button class="save" data-save="${n}">儲存</button><button class="cancel" data-cancel>取消</button></div>`;
+}
+function renderGrid() {
+  const g = $('#grid');
+  if (!g.children.length) g.innerHTML = NAMES.map((_, i) => `<div class="card" id="c${i + 1}"></div>`).join('');
+  for (let n = 1; n <= N; n++) {
+    if (n === editing) continue;
+    const el = document.getElementById('c' + n), html = viewCard(n);
+    if (el.dataset.h !== html) { el.innerHTML = html; el.dataset.h = html; }
+    el.classList.toggle('done', ok(people[n]));
+  }
+  renderStats();
+}
+function pinCard(n, where) {
+  return `<div class="top"><div class="num">${n}</div><div class="nm">${esc(nm(n))}</div></div>
+    <label>輸入你的 4 位數 PIN<input id="${where}-pin" inputmode="numeric" maxlength="4" autocomplete="off"></label>
+    <p class="err" id="${where}-err"></p>
+    <div class="acts"><button class="save" data-unlock="${n}" data-where="${where}">確認</button>${where === 'f' ? '<button class="cancel" data-cancel>取消</button>' : ''}</div>`;
+}
+async function tryUnlock(n, where) {
+  const pin = $('#' + where + '-pin').value.trim(), err = $('#' + where + '-err');
+  if (!/^\d{4}$/.test(pin)) { err.textContent = '請輸入 4 位數字'; return false; }
+  try { await db.check('people/' + pid(n), pin); unlock[n] = pin; return true; }
+  catch (e) { err.textContent = e.status === 403 ? 'PIN 不對，再試一次' : '連線失敗，請再試一次'; return false; }
+}
+function openEdit(n) {
+  if (editing && editing !== n) closeEdit();
+  const p = people[n] || {};
+  editing = n; justSaved = null;
+  if (ok(p) && !unlock[n]) {
+    pinMode = true; draft = null;
+    const el = document.getElementById('c' + n);
+    el.innerHTML = pinCard(n, 'f'); el.dataset.h = '';
+    el.querySelector('#f-pin').focus(); return;
+  }
+  pinMode = false;
+  draft = { type: p.type || '', adj: [...(p.adj || ['', '', ''])] };
+  const el = document.getElementById('c' + n);
+  el.innerHTML = editCard(n); el.dataset.h = '';
+  el.querySelector('[data-type]').focus();
+}
+function closeEdit() {
+  const n = editing; editing = null; draft = null; pinMode = false;
+  if (n) document.getElementById('c' + n).dataset.h = '';
+  renderGrid();
+}
+async function save(n) {
+  draft.adj = [0, 1, 2].map(i => $('#f-a' + i).value.trim());
+  const err = $('#f-err');
+  if (!draft.type) { err.textContent = '請選一種禮物類型'; return; }
+  if (draft.adj.some(x => !x)) { err.textContent = '請填滿三個形容詞'; return; }
+  const pin = unlock[n] || ($('#f-pin')?.value || '').trim();
+  if (!/^\d{4}$/.test(pin)) { err.textContent = '請設定 4 位數字的 PIN'; return; }
+  const rec = { type: draft.type, adj: draft.adj, pin, t: Date.now() };
+  const btn = document.querySelector(`[data-save="${n}"]`);
+  btn.disabled = true; btn.textContent = '儲存中…';
+  try {
+    if (db) await db.doc('people/' + pid(n)).set(rec);
+    unlock[n] = pin; const { pin: _p, ...pub } = rec; people[n] = pub; justSaved = n;
+    closeEdit(); renderWish(); renderDraw();
+  } catch (e) {
+    btn.disabled = false; btn.textContent = '儲存';
+    err.textContent = e.status === 403 ? '這個號碼已經有人設定過 PIN 了' : '沒有存成功，請檢查網路後再試一次';
+  }
+}
+$('#grid').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.unlock) { const n = +b.dataset.unlock; tryUnlock(n, 'f').then(r => { if (r) { editing = null; openEdit(n); } }); }
+  else if (b.dataset.edit) openEdit(+b.dataset.edit);
+  else if (b.dataset.cancel !== undefined) closeEdit();
+  else if (b.dataset.save) save(+b.dataset.save);
+  else if (b.dataset.type) { draft.type = b.dataset.type; b.parentElement.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', x === b)); }
+});
+$('#grid').addEventListener('keydown', e => {
+  if (e.key !== 'Enter' || e.target.tagName !== 'INPUT' || !editing) return;
+  e.preventDefault();
+  if (pinMode) document.querySelector(`[data-unlock="${editing}"]`)?.click(); else save(editing);
+});
+
+/* ---------- step 2 ---------- */
+$('#me').innerHTML = '<option value="0">選你的名字</option>' + NAMES.map((x, i) => `<option value="${i + 1}">${esc(x)}</option>`).join('');
+function setMe(n) {
+  for (const k in unlock) delete unlock[k]; // 換人時重新驗證，避免共用電腦被改
+  me = n; $('#wish-body').innerHTML = ''; picks = [...(wishes[n]?.picks || [])].filter(c => byCode(c) && byCode(c) !== n);
+  $('#me').value = String(n); $('#wish-msg').textContent = wishes[n] ? '你已經許過願，可以修改' : '';
+  renderWish();
+}
+function renderWish() {
+  const body = $('#wish-body');
+  const done = Object.keys(wishes).map(Number);
+  $('#who-done').innerHTML = `<span style="border:0;background:none;padding-left:0">已許願 ${done.length}/${N}：</span>` + NAMES.map((x, i) => `<span class="${done.includes(i + 1) ? 'y' : ''}">${esc(x)}</span>`).join('');
+  if (!me) { body.innerHTML = '<p class="note">選好名字後，這裡會出現大家的禮物。</p>'; return; }
+  if (!ok(people[me])) { body.innerHTML = '<p class="note">請先在步驟 1 介紹你的禮物、設定 PIN，才能許願。</p>'; return; }
+  if (!unlock[me]) {
+    if (!document.getElementById('w-pin')) body.innerHTML = `<div class="card" style="max-width:360px">${pinCard(me, 'w')}</div>`;
+    return;
+  }
+  const list = registered().filter(n => n !== me);
+  if (!list.length) { body.innerHTML = '<p class="note">還沒有其他人介紹禮物，晚點再回來看看。</p>'; return; }
+  body.innerHTML = `
+    <div class="tray">${[0, 1, 2].map(i => `<div class="slot ${picks[i] ? 'on' : ''}"><i>${i + 1}</i>${picks[i] ? esc(picks[i]) : '<span class="note">尚未選</span>'}</div>`).join('')}
+      <button class="save" id="wish-save" ${picks.length ? '' : 'disabled'}>送出願望</button></div>
+    <p class="note" style="margin-bottom:12px">目前有 ${list.length} 份禮物可以選${registered().length < N ? '，還有人沒介紹完，之後可以回來改' : ''}。再點一次可以取消。</p>
+    <div class="gifts">${list.map(n => {
+      const c = codeOf(n), r = picks.indexOf(c);
+      return `<button class="gc" data-code="${c}" aria-pressed="${r >= 0}">${r >= 0 ? `<span class="rk">${r + 1}</span>` : ''}
+        <span class="cw">${c}</span>${tag(people[n].type)}${adj(people[n].adj)}</button>`;
+    }).join('')}</div>`;
+}
+$('#me').addEventListener('change', e => setMe(+e.target.value));
+$('#wish-body').addEventListener('keydown', e => { if (e.key === 'Enter' && e.target.id === 'w-pin') { e.preventDefault(); document.querySelector('[data-where="w"]')?.click(); } });
+$('#wish-body').addEventListener('click', async e => {
+  const u = e.target.closest('[data-unlock]');
+  if (u) { if (await tryUnlock(me, 'w')) { picks = [...(wishes[me]?.picks || [])]; $('#wish-body').innerHTML = ''; renderWish(); } return; }
+  const g = e.target.closest('.gc');
+  if (g) {
+    const c = g.dataset.code, i = picks.indexOf(c);
+    if (i >= 0) picks.splice(i, 1); else if (picks.length < 3) picks.push(c); else { $('#wish-msg').textContent = '最多三個志願，先取消一個'; return; }
+    $('#wish-msg').textContent = ''; renderWish(); return;
+  }
+  if (e.target.id === 'wish-save') {
+    const b = e.target; b.disabled = true; b.textContent = '送出中…';
+    try {
+      if (db) await db.doc('wishes/' + pid(me)).set({ picks, t: Date.now(), pin: unlock[me] });
+      wishes[me] = { picks }; $('#wish-msg').textContent = '願望已送出！'; renderWish();
+    } catch (err) { b.disabled = false; b.textContent = '送出願望'; $('#wish-msg').textContent = err.status === 403 ? 'PIN 驗證失敗，請重新選名字再輸入一次' : '沒有存成功，請檢查網路後再試一次'; }
+  }
+});
+
+/* ---------- step 3: matching ---------- */
+function hungarian(a) {
+  const n = a.length, INF = 1e15, u = Array(n + 1).fill(0), v = Array(n + 1).fill(0), p = Array(n + 1).fill(0), way = Array(n + 1).fill(0);
+  for (let i = 1; i <= n; i++) {
+    p[0] = i; let j0 = 0;
+    const minv = Array(n + 1).fill(INF), used = Array(n + 1).fill(false);
+    do {
+      used[j0] = true; const i0 = p[j0]; let delta = INF, j1 = 0;
+      for (let j = 1; j <= n; j++) if (!used[j]) {
+        const cur = a[i0 - 1][j - 1] - u[i0] - v[j];
+        if (cur < minv[j]) { minv[j] = cur; way[j] = j0; }
+        if (minv[j] < delta) { delta = minv[j]; j1 = j; }
+      }
+      for (let j = 0; j <= n; j++) if (used[j]) { u[p[j]] += delta; v[j] -= delta; } else minv[j] -= delta;
+      j0 = j1;
+    } while (p[j0] !== 0);
+    do { const j1 = way[j0]; p[j0] = p[j1]; j0 = j1; } while (j0);
+  }
+  const ans = Array(n); for (let j = 1; j <= n; j++) ans[p[j] - 1] = j - 1; return ans;
+}
+function match() {
+  const ids = registered(), COST = [0, 1, 3];
+  const rnd = () => { const r = new Uint32Array(1); crypto.getRandomValues(r); return r[0] / 2 ** 32; };
+  const m = ids.map(r => ids.map(g => {
+    if (r === g) return 1e6;
+    const k = (wishes[r]?.picks || []).indexOf(codeOf(g));
+    return (k >= 0 ? COST[k] : 8) + rnd() * 0.5;
+  }));
+  const res = hungarian(m), map = {};
+  ids.forEach((r, i) => map[r] = ids[res[i]]);
+  const order = ids.map(x => x); for (let i = order.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [order[i], order[j]] = [order[j], order[i]]; }
+  return { map, order, step: 0, phase: 0, t: Date.now() };
+}
+const rankOf = (r, g) => { const k = (draw?.wish?.[r] || wishes[r]?.picks || []).indexOf(codeOf(g)); return k >= 0 ? `第 ${k + 1} 志願` : '命運的安排'; };
+
+async function writeDraw(next) {
+  const prev = draw; draw = next; renderDraw();
+  try { if (db) { next ? await db.doc('meta/draw').set(next) : await db.doc('meta/draw').delete(); } }
+  catch (e) { draw = prev; renderDraw(); $('#stage').insertAdjacentHTML('beforeend', '<p class="note warn">沒有存成功，請檢查網路後再試一次</p>'); }
+}
+function renderDraw() {
+  const st = $('#stage'), prog = $('#prog'), log = $('#log'), rs = $('#reset');
+  if (!draw) {
+    const reg = registered(), w = Object.keys(wishes).length;
+    st.innerHTML = `<div class="who">已介紹禮物 ${reg.length}/${N} · 已許願 ${w}/${N}</div>
+      <div class="big">${reg.length < N || w < N ? '等大家都填好再開始' : '大家都準備好了！'}</div>
+      ${reg.length < N ? `<p class="note">還沒介紹禮物：${NAMES.filter((_, i) => !reg.includes(i + 1)).map(esc).join('、')}</p>` : ''}
+      ${w < N ? `<p class="note">還沒許願：${NAMES.filter((_, i) => !wishes[i + 1]).map(esc).join('、')}</p>` : ''}
+      <button class="go" id="start" ${reg.length < 2 ? 'disabled' : ''}>開始配對</button>
+      ${reg.length < N && reg.length >= 2 ? `<p class="note">現在按下只會配對已介紹禮物的 ${reg.length} 人</p>` : ''}`;
+    prog.innerHTML = log.innerHTML = rs.innerHTML = ''; lastShown = ''; return;
+  }
+  const { map, order, step, phase } = draw, L = order.length, done = Math.min(step, L);
+  prog.innerHTML = `<span>已揭曉 ${done} / ${L}</span><div class="pb"><i style="width:${done / L * 100}%"></i></div>`;
+  log.innerHTML = order.slice(0, done).map(r => { const g = map[r]; return `<li><span>${esc(nm(r))} 拿到「${codeOf(g)}」· ${esc(nm(g))} 送的</span><span class="k">${rankOf(r, g)}</span></li>`; }).reverse().join('');
+  rs.innerHTML = confirmReset
+    ? `<span>確定要清空結果重新配對？</span><button class="danger" id="reset-yes">確定</button><button id="reset-no">取消</button>`
+    : `<button id="reset-ask">清空結果重新配對</button>`;
+  if (step >= L) {
+    const top = order.filter(r => rankOf(r, map[r]) === '第 1 志願').length;
+    const any = order.filter(r => rankOf(r, map[r]).startsWith('第')).length;
+    st.innerHTML = `<div class="big">全部揭曉，聖誕快樂！</div><p class="who">${top} 人拿到第 1 志願，${any} 人拿到前三志願</p>`;
+    lastShown = 'end'; return;
+  }
+  const r = order[step], g = map[r], gp = people[g] || {};
+  if (phase === 0) {
+    st.innerHTML = `<div class="who">第 ${step + 1} 位</div><div class="big">${esc(nm(r))} 會拿到哪一份？</div>
+      <div class="ball">?</div><button class="go" id="act-roll">揭曉禮物</button>`;
+  } else {
+    const roll = phase === 1 && lastShown === `${step}-0` && !reduce;
+    st.innerHTML = `<div class="who">${esc(nm(r))} 拿到</div>
+      <div class="ball ${roll ? 'roll' : ''}" id="ball">${roll ? '?' : codeOf(g)}</div>
+      <div id="after" ${roll ? 'hidden' : ''} style="display:grid;gap:12px;justify-items:center">
+        <span class="rank">${rankOf(r, g)}</span>${tag(gp.type)}${adj(gp.adj)}
+        ${phase === 1
+          ? `<p class="who">先猜猜是誰送的？</p><button class="go alt" id="act-reveal">揭曉送禮人</button>`
+          : `<div class="giver">送禮人是 <b>${esc(nm(g))}</b></div><button class="go" id="act-next">${step + 1 < L ? '下一位' : '看全部結果'}</button>`}
+      </div>`;
+    if (roll) spin(codeOf(g));
+  }
+  lastShown = `${step}-${phase}`;
+}
+function spin(final) {
+  if (rolling) return; rolling = true;
+  const pool = draw.order.map(codeOf), t0 = performance.now();
+  const id = setInterval(() => {
+    const b = $('#ball'); if (!b) { clearInterval(id); rolling = false; return; }
+    b.textContent = pool[Math.floor(Math.random() * pool.length)];
+    if (performance.now() - t0 > 1500) {
+      clearInterval(id); rolling = false; b.textContent = final; b.classList.remove('roll');
+      const a = $('#after'); if (a) a.hidden = false;
+    }
+  }, 80);
+}
+$('#draw').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'start') { const d = match(); d.wish = Object.fromEntries(Object.entries(wishes).map(([k, v]) => [k, v.picks])); writeDraw(d); }
+  else if (b.id === 'act-roll') writeDraw({ ...draw, phase: 1 });
+  else if (b.id === 'act-reveal') writeDraw({ ...draw, phase: 2 });
+  else if (b.id === 'act-next') writeDraw({ ...draw, step: draw.step + 1, phase: 0 });
+  else if (b.id === 'reset-ask') { confirmReset = true; renderDraw(); }
+  else if (b.id === 'reset-no') { confirmReset = false; renderDraw(); }
+  else if (b.id === 'reset-yes') { confirmReset = false; writeDraw(null); }
+});
+
+/* ---------- shared storage on Netlify (/api) ---------- */
+function httpDb() {
+  let st = {}, ready = false;
+  const subs = [];
+  const notify = () => subs.forEach(f => f());
+  async function pull() {
+    const r = await fetch('/api', { cache: 'no-store' });
+    if (!r.ok) throw new Error('api ' + r.status);
+    const d = await r.json(), next = {};
+    for (const col of ['people', 'wishes']) for (const [id, v] of Object.entries(d[col] || {})) next[col + '/' + id] = v;
+    if (d.draw) next['meta/draw'] = d.draw;
+    const changed = JSON.stringify(next) !== JSON.stringify(st);
+    st = next;
+    if (changed || !ready) { ready = true; notify(); }
+  }
+  async function send(op, path, value) {
+    const r = await fetch('/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op, path, value }) });
+    if (!r.ok) { const e = new Error('api ' + r.status); e.status = r.status; throw e; }
+    if (op === 'set') { const { pin, ...rest } = JSON.parse(JSON.stringify(value)); st[path] = rest; } else delete st[path];
+    notify();
+  }
+  const loop = async () => {
+    try { await pull(); $('#sync').textContent = '已連線，大家填的內容會自動同步'; $('#sync').className = 'note'; }
+    catch (e) { $('#sync').textContent = '暫時連不上，稍後會自動重試'; $('#sync').className = 'note warn'; }
+    setTimeout(loop, document.hidden ? 15000 : 4000);
+  };
+  loop();
+  return {
+    check: async (path, pin) => {
+      const r = await fetch('/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ op: 'check', path, pin }) });
+      if (!r.ok) { const e = new Error('api ' + r.status); e.status = r.status; throw e; }
+    },
+    doc: p => ({
+      set: v => send('set', p, v),
+      delete: () => send('delete', p),
+      onSnapshot: cb => { const f = () => cb({ exists: p in st, data: () => st[p] }); subs.push(f); if (ready) f(); }
+    }),
+    collection: c => ({
+      onSnapshot: cb => {
+        const f = () => cb({ docs: Object.keys(st).filter(k => k.startsWith(c + '/')).map(k => ({ id: k.split('/')[1], data: () => st[k] })) });
+        subs.push(f); if (ready) f();
+      }
+    })
+  };
+}
+
+/* ---------- boot ---------- */
+window.claude?.hot?.snapshot?.(() => ({ me, picks }));
+const boot = d => { renderGrid(); renderWish(); renderDraw(); if (d?.me) { me = d.me; picks = d.picks || []; $('#me').value = String(me); renderWish(); } };
+window.claude?.hot?.ready ? window.claude.hot.ready(boot) : boot(window.claude?.hot?.data ?? {});
+
+const timer = 0;
+(async () => {
+  const standalone = true;
+  db = httpDb(); clearTimeout(timer);
+  let got = 0;
+  const mark = () => { if (++got >= 3) { clearTimeout(timer); $('#sync').textContent = '已連線，大家填的內容會自動同步'; $('#sync').className = 'note'; } };
+  const idx = d => { const n = parseInt(d.id.slice(1), 10); return n >= 1 && n <= N ? n : 0; };
+  db.collection('people').onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(d => { const n = idx(d); if (n) next[n] = { ...d.data() }; });
+    people = next; renderGrid(); renderWish(); renderDraw(); mark();
+  }, () => mark());
+  db.collection('wishes').onSnapshot(snap => {
+    const next = {}; snap.docs.forEach(d => { const n = idx(d); if (n) next[n] = { ...d.data() }; });
+    const had = !!wishes[me]; wishes = next;
+    if (me && !had && wishes[me] && !picks.length) picks = [...wishes[me].picks];
+    renderWish(); renderDraw(); mark();
+  }, () => mark());
+  db.doc('meta/draw').onSnapshot(snap => { draw = snap.exists ? { ...snap.data() } : null; renderDraw(); mark(); }, () => mark());
+})();
+}
+</script>
+</body>
+</html>
